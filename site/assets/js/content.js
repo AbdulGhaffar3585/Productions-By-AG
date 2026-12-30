@@ -12,12 +12,14 @@
 
 window.CONTENT = {
   name: "Productions by AG",
-  person: "Abdul Ghaffar",
+  person: "AG",
   year: 2026,
   city: "Lahore",
 
   /* ---- contact ---- */
-  email: "productionbyag@gmail.com",
+  email: "abdulghaffar3585@gmail.com",
+  phone: "0314 0060310",          // shown on the site
+  phoneIntl: "+923140060310",     // what a tap dials, so it also works from abroad
   whatsapp: "",   // e.g. "+92 3xx xxxxxxx" — the WhatsApp row appears once this is filled in
   instagram: "https://www.instagram.com/productionsbyag/",
   linkedin: "https://www.linkedin.com/in/abdul-ghaffar-khan-799929252/",
@@ -96,7 +98,7 @@ window.CONTENT = {
     { title: "One point of contact",        text: "You work directly with me, first call to delivery, no handoffs." },
     { title: "The work is the proposal",    text: "I'd rather show than pitch." },
   ],
-  principlesPhoto: { src: "assets/media/lahore.jpg", alt: "Red sandstone mosque courtyard and minaret in Lahore, seen through a carved archway", caption: "Lahore · photograph by Abdul Ghaffar" },
+  principlesPhoto: { src: "assets/media/lahore.jpg", alt: "Red sandstone mosque courtyard and minaret in Lahore, seen through a carved archway", caption: "Lahore · photograph by AG" },
 
   /* ---- client quotes ---- hidden until at least one is filled in.
      Ask a client for two sentences. A named person with a title is what makes it credible.
