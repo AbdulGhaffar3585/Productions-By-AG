@@ -3,7 +3,20 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "concept",
+  "outputDirectory": "site",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/work/uzair-podcast", "destination": "/?tape=uzair-siddiqui-podcast#work", "permanent": false },
+    { "source": "/work/:slug", "destination": "/?tape=:slug#work", "permanent": false },
+    { "source": "/work", "destination": "/#work", "permanent": false },
+    { "source": "/about", "destination": "/#about", "permanent": false },
+    { "source": "/services", "destination": "/#approach", "permanent": false },
+    { "source": "/collaborations", "destination": "/#company", "permanent": false },
+    { "source": "/start", "destination": "/#contact", "permanent": false },
+    { "source": "/contact", "destination": "/#contact", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/assets/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  ]
 }

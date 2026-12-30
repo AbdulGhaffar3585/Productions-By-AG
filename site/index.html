@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productions by AG — Films and content for brands worth remembering</title>
+  <meta name="description" content="Abdul Ghaffar is a Lahore-based filmmaker crafting brand films, founder stories, and documentary work for companies that want their story told properly.">
+  <meta name="theme-color" content="#061214">
+  <link rel="canonical" href="https://productionsbyag.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Productions by AG">
+  <meta property="og:title" content="Productions by AG — Films and content for brands worth remembering">
+  <meta property="og:description" content="Brand films, founder stories and documentaries by Abdul Ghaffar, a filmmaker in Lahore.">
+  <meta property="og:url" content="https://productionsbyag.vercel.app/">
+  <meta property="og:image" content="https://productionsbyag.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Productions by AG","url":"https://productionsbyag.vercel.app/","image":"https://productionsbyag.vercel.app/og.jpg","email":"productionbyag@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"founder":{"@type":"Person","name":"Abdul Ghaffar","jobTitle":"Filmmaker"},"sameAs":["https://www.instagram.com/productionsbyag/","https://www.linkedin.com/in/abdul-ghaffar-khan-799929252/"]}</script>
+  <script>document.documentElement.className = "js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <!-- Floating glass navigation -->
+  <header class="top" id="top-bar">
+    <a class="wordmark" href="#top" aria-label="Productions by AG — back to top"><i class="rec" aria-hidden="true"></i><span>Productions by <b>AG</b></span></a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#reels">Reels</a>
+      <a href="#journey">Journey</a>
+      <a href="#stills">Stills</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Start a project</a>
+  </header>
+
+  <main>
+
+    <!-- 1 · HERO — one quiet frame: showreel behind, one headline, one next step -->
+    <section class="hero" id="top">
+      <div class="hero__frame">
+        <div class="hero__reel" id="hero-reel" aria-hidden="true"></div>
+
+        <p class="mono hero__eyebrow"><i class="rec" aria-hidden="true"></i><span id="hero-person">Abdul Ghaffar</span><span aria-hidden="true">—</span><span id="hero-role">Filmmaker</span><span>· Lahore</span></p>
+        <div class="hero__grid">
+          <h1>Films and content for brands worth remembering.</h1>
+          <div class="hero__side">
+            <p>Brand films, founder stories and documentary work for companies that want their story told properly.</p>
+            <div class="hero__cta">
+              <a class="btn" href="#work">View work</a>
+              <a class="btn btn--ghost" href="#contact">Start a project</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__foot">
+          <ul class="mono hero__tags" id="hero-tags" aria-label="What I make"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT — who you will be working with, and the 30-second facts -->
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about__grid">
+          <figure class="about__photo reveal" id="about-photo"></figure>
+          <div class="reveal">
+            <p class="mono amber about__hello">Hello</p>
+            <h2 class="stamp stamp--lg">I'm Abdul Ghaffar.</h2>
+            <div class="about__text" id="about-text"></div>
+            <a class="btn" href="#contact">Start a project</a>
+          </div>
+        </div>
+        <ul class="proof__grid" id="proof-grid" aria-label="At a glance"></ul>
+      </div>
+    </section>
+
+    <!-- 3 · THE ARCHIVE — the films, as tapes on a shelf -->
+    <section class="sec" id="work">
+      <div class="wrap">
+        <div class="card reveal">
+          <p class="tagbar"><span><b></b>Selected work</span><span>Films that shaped how I see and shoot</span></p>
+          <header class="card__head">
+            <div>
+              <h2 class="stamp">The archive</h2>
+            </div>
+            <span class="mono hint">Hover or tap a tape to load it</span>
+          </header>
+          <div class="archive">
+            <div class="monitor">
+              <div class="monitor__screen" id="monitor-screen"></div>
+              <div class="monitor__osd mono" aria-hidden="true">
+                <span><i class="rec"></i><span id="monitor-state">STILL</span></span>
+                <span id="monitor-tc">00:00:00:00</span>
+              </div>
+              <div class="monitor__bar mono" id="monitor-bar"></div>
+            </div>
+            <div class="shelf-wrap">
+              <div class="shelf" id="shelf" role="tablist" aria-label="Films"></div>
+              <div class="plank" aria-hidden="true"></div>
+            </div>
+            <div class="archive__info" id="archive-info" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · THE REELS — vertical cuts, on a spinning film reel -->
+    <section class="sec sec--flush" id="reels">
+      <div class="wrap">
+        <div class="card reveal">
+          <p class="tagbar"><span><b></b>Short form</span><span>Vertical cuts, made for the feed</span></p>
+          <header class="card__head">
+            <div>
+              <h2 class="stamp">The reels</h2>
+            </div>
+            <span class="pill pill--line" id="reel-state"><i class="rec" aria-hidden="true"></i>Pick a reel to spin</span>
+          </header>
+          <div class="reels">
+            <div class="deck" id="deck" aria-hidden="true">
+              <svg class="deck__reel" viewBox="0 0 320 320" id="deck-reel">
+                <circle cx="160" cy="160" r="156" fill="#071a1c"/>
+                <circle cx="160" cy="160" r="146" fill="none" stroke="rgba(255,236,210,.14)" stroke-width="1"/>
+                <g fill="var(--deck)">
+                  <circle cx="160" cy="66" r="38"/><circle cx="241.4" cy="113" r="38"/><circle cx="241.4" cy="207" r="38"/>
+                  <circle cx="160" cy="254" r="38"/><circle cx="78.6" cy="207" r="38"/><circle cx="78.6" cy="113" r="38"/>
+                </g>
+                <circle cx="160" cy="160" r="40" fill="var(--orange)"/>
+                <circle cx="160" cy="160" r="7" fill="#071a1c"/>
+                <text x="160" y="140" text-anchor="middle" class="deck__num" id="deck-num">01</text>
+              </svg>
+              <span class="deck__arm"></span>
+              <span class="deck__label mono">Productions by AG · 35 mm</span>
+              <span class="deck__light"></span>
+            </div>
+            <div class="phone" id="reel-screen"></div>
+            <div class="reels__side">
+              <div class="nowplaying">
+                <p class="mono amber" id="reel-meta">Reel 01</p>
+                <h3 id="reel-title"></h3>
+                <p class="nowplaying__add" id="reel-add"></p>
+                <div class="controls">
+                  <button class="ctl" id="reel-prev" type="button" aria-label="Previous reel">⏮</button>
+                  <button class="ctl ctl--play" id="reel-play" type="button" aria-label="Play">▶</button>
+                  <button class="ctl" id="reel-next" type="button" aria-label="Next reel">⏭</button>
+                  <span class="mono" id="reel-time">0:00</span>
+                  <span class="bar"><i id="reel-bar"></i></span>
+                  <span class="mono" id="reel-dur">0:00</span>
+                </div>
+              </div>
+              <p class="mono reels__count"><span id="reel-count">Reel collection</span><span>Pick a reel</span></p>
+              <div class="discs" id="discs" role="tablist" aria-label="Reels"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · THE JOURNEY SO FAR — scroll moves it sideways along a drawn line -->
+    <section class="journey" id="journey">
+      <div class="journey__pin">
+        <header class="journey__head wrap">
+          <span class="mono"><b class="num"></b><span id="journey-handle">@productionsbyag</span></span>
+          <h2 class="stamp">The journey so far</h2>
+          <span class="mono">2019 — Present · Lahore</span>
+        </header>
+        <div class="journey__scroller" id="journey-scroller">
+          <div class="journey__track" id="journey-track">
+            <svg class="journey__line" id="journey-line" aria-hidden="true"><path id="journey-path" fill="none"/></svg>
+          </div>
+        </div>
+        <div class="journey__pager wrap" id="journey-pager" aria-label="Timeline years"></div>
+      </div>
+    </section>
+
+    <!-- HOW I WORK -->
+    <section class="sec" id="approach">
+      <div class="wrap">
+        <p class="tagbar reveal"><span><b></b>How I work</span><span>What it is like to work with me</span></p>
+        <div class="approach">
+          <div class="reveal">
+            <h2 class="stamp">Small, direct, hands-on.</h2>
+            <ol class="principles__grid" id="principles"></ol>
+          </div>
+          <figure class="approach__photo reveal" id="principles-photo"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT QUOTES — stays hidden until content.js has at least one -->
+    <section class="sec sec--flush" id="clients" hidden>
+      <div class="wrap">
+        <p class="tagbar reveal"><span><b></b>Clients</span><span>In good words</span></p>
+        <header class="sec__head reveal"><h2 class="stamp">In their words</h2></header>
+        <div class="quotes reveal" id="quotes"></div>
+      </div>
+    </section>
+
+    <!-- 5 · STILLS — photography as a book you can flip -->
+    <section class="sec sec--teal" id="stills" hidden>
+      <div class="wrap">
+        <p class="tagbar reveal"><span><b></b>Photography</span><span>Turn the page</span></p>
+        <header class="center reveal">
+          <h2 class="stamp stamp--lg">One way of seeing.</h2>
+        </header>
+        <div class="book-wrap reveal">
+          <div class="book" id="book" tabindex="0" aria-label="Photo book. Use the arrow keys or the buttons to turn pages."></div>
+          <div class="book__nav">
+            <button class="ctl ctl--dark" id="book-prev" type="button" aria-label="Previous page">←</button>
+            <span class="mono" id="book-count">01 / 06</span>
+            <button class="ctl ctl--dark" id="book-next" type="button" aria-label="Next page">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · COLLABORATIONS -->
+    <section class="sec sec--tight" id="company">
+      <div class="wrap reveal">
+        <p class="tagbar"><span><b></b>Collaborations</span><span>In good company</span></p>
+        <h2 class="stamp">Trusted alongside</h2>
+      </div>
+      <div class="marquee"><ul class="marquee__track" id="partners"></ul></div>
+    </section>
+
+    <!-- 7 · CONTACT — one statement, one panel with every way to reach me -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="tagbar reveal"><span><b></b>Let's talk</span><span>I respond within two working days</span></p>
+        <div class="contact__grid">
+          <div class="contact__copy reveal">
+            <h2>Have something worth filming?</h2>
+            <p class="lede">Tell me about your project — I respond within two working days.</p>
+            <div class="contact__extras" id="contact-extras"></div>
+          </div>
+
+          <div class="touch reveal">
+            <div class="touch__head">
+              <h3>Get in touch</h3>
+              <span class="mono">Lahore, PK</span>
+            </div>
+            <div class="touch__body">
+              <ul class="touch__rows">
+                <li><span class="mono">Email</span><a data-fill="email" href="#"></a></li>
+                <li data-row="whatsapp"><span class="mono">WhatsApp</span><a data-fill="whatsapp" href="#" target="_blank" rel="noopener"></a></li>
+                <li><span class="mono">Instagram</span><a data-fill="instagram" data-auto href="#" target="_blank" rel="noopener"></a></li>
+                <li><span class="mono">LinkedIn</span><a data-fill="linkedin" data-auto href="#" target="_blank" rel="noopener"></a></li>
+              </ul>
+              <a class="btn btn--dark" data-fill="email-btn" href="#">Write to me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__panel">
+      <div class="footer__top mono">
+        <span>Films, documentaries, and visual stories — Lahore.</span>
+        <nav aria-label="Footer">
+          <a href="#about">About</a><a href="#work">Work</a><a href="#reels">Reels</a><a href="#journey">Journey</a><a href="#stills">Stills</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <p class="footer__mark" aria-hidden="true">Productions by <b>AG</b></p>
+      <div class="footer__in mono">
+        <span>© 2026 Productions by AG</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap" style="padding-block:40px">This site needs JavaScript to show the films. You can also see the work on <a href="https://www.instagram.com/productionsbyag/">Instagram</a> or write to <a href="mailto:productionbyag@gmail.com">productionbyag@gmail.com</a>.</p></noscript>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
