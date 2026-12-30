@@ -104,7 +104,7 @@
   }
 
   function about() {
-    $("#about-photo").innerHTML = '<img src="' + esc(C.portrait) + '" alt="Portrait of ' + esc(C.person) + '" width="733" height="1100">' +
+    $("#about-photo").innerHTML = '<img src="' + esc(C.portrait) + '" alt="Portrait of ' + esc(C.person) + '" width="900" height="1200">' +
       '<figcaption class="mono"><span>' + esc(C.person) + "</span><span>" + esc(C.city) + "</span></figcaption>";
     $("#about-text").innerHTML = (C.about || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
     $("#timeline").innerHTML = (C.timeline || []).map(function (t) { return "<li><b>" + esc(t.year) + "</b><span>" + esc(t.text) + "</span></li>"; }).join("");
@@ -328,7 +328,7 @@
         '<div class="page__num"><div><b>' + pad(i + 1) + '</b><span class="mono">Chapter</span></div></div>' +
         "<h3>" + esc(s.title) + "</h3>" +
         '<p class="page__kind">' + esc(s.kind) + "</p>" +
-        '<p class="page__cap">' + esc(s.caption) + "</p></div>";
+        (s.caption ? '<p class="page__cap">' + esc(s.caption) + "</p>" : "") + "</div>";
     }
     function photoPage(s, i, cls) {
       return '<div class="page ' + cls + '"><div class="page__photo">' +
