@@ -49,7 +49,8 @@ window.CONTENT = {
   /* ---- the archive (your films, as tapes on a shelf) ----
      cover: IMAGE 16:9          films: one or more { title, url } — Vimeo or YouTube links
      text:  2–3 sentences — what the client needed, how you made it, what it achieved
-     result: ONE number that proves it worked, e.g. "1.2M views in 30 days" */
+     result: ONE number that proves it worked, e.g. "1.2M views in 30 days"
+     hidden: true keeps a project off the site until there is something to watch */
   work: [
     { slug: "alkhidmat", title: "Alkhidmat Foundation — Flood Relief", spine: "Alkhidmat", type: "Documentary", year: 2023, role: "Director · DP · Editor", tone: "ember",
       cover: "assets/media/alkhidmat.jpg",
@@ -68,10 +69,10 @@ window.CONTENT = {
     { slug: "tedx-gcu", title: "TEDx GCU", spine: "TEDx GCU", type: "Event", year: 2023, role: "Lead photographer / videographer", tone: "rose",
       cover: "assets/media/tedx.jpg", films: [],
       text: "Photo and video coverage of TEDxGCU Lahore, on stage and between talks.", result: "" },
-    { slug: "uzair-siddiqui-podcast", title: "Uzair Siddiqui Podcast", spine: "Uzair Siddiqui", type: "Founder", year: 2024, role: "Editor & Designer", tone: "steel",
+    { hidden: true, slug: "uzair-siddiqui-podcast", title: "Uzair Siddiqui Podcast", spine: "Uzair Siddiqui", type: "Founder", year: 2024, role: "Editor & Designer", tone: "steel",
       cover: "", films: [],
       text: "Founder-led conversations, edited and designed for video and short-form.", result: "" },
-    { slug: "scil-school", title: "Scil School", spine: "Scil School", type: "Education", year: 2024, role: "Senior Editor & Designer", tone: "moss",
+    { hidden: true, slug: "scil-school", title: "Scil School", spine: "Scil School", type: "Education", year: 2024, role: "Senior Editor & Designer", tone: "moss",
       cover: "", films: [],
       text: "Brand and education content for the school.", result: "" },
   ],
@@ -83,13 +84,20 @@ window.CONTENT = {
     { title: "Infinix",   tag: "Product", text: "Short-form product film.",    vimeo: "1197641621", src: "", poster: "assets/media/infinix.jpg" },
   ],
 
-  /* ---- the journey so far (horizontal timeline) ---- */
-  journey: [
-    { year: "Start", label: "Where it started",     title: "Computer science",         text: "By my second semester at university, I was more interested in cameras than code.", note: "the systems thinking never left" },
-    { year: "2019",  label: "First commission",     title: "The first paid frame",     text: "From there: photography, video editing and brand content, through agency teams at IM Corporation and Luminogics and on my own.", note: "camera over code" },
-    { year: "2023",  label: "The documentary turn", title: "Alkhidmat Foundation",     text: "Director, DP and editor on 50+ short documentaries, from 2023 to the present. The same year, I led photo and video at TEDx GCU.", note: "staying with real people" },
-    { year: "2024",  label: "Brand work",           title: "Total Parco, Care Pharmacy, Scil School", text: "The “Fueling Progress” campaign, a brand film, education content, and the Uzair Siddiqui Podcast.", note: "brands that care how it's told" },
-    { year: "Now",   label: "Still learning",       title: "National College of Arts", text: "Studying filmmaking at NCA Lahore, formalising the practice I've built since 2019.", note: "back to school, on purpose", cta: true },
+  /* ---- services: what someone can hire you for ---- */
+  services: [
+    { title: "Brand films & founder stories",    text: "Flagship brand films and founder-led storytelling.", facts: ["3–7 min", "1–3 shoot days", "3–5 week delivery"] },
+    { title: "Documentary & cause storytelling", text: "Field documentaries for NGOs and causes.",           facts: ["Field shoots", "2–5 days", "4–6 week delivery"] },
+    { title: "Social content production",        text: "Ongoing content for brands.",                        facts: ["Monthly retainer", "3-month minimum", "8–15 pieces a month"] },
+    { title: "Event & editorial photography",    text: "Event coverage and editorial stills.",               facts: ["Same-day social edits", "Full gallery in 7 working days"] },
+  ],
+
+  /* ---- the journey so far, in one line each (shown in About) ---- */
+  timeline: [
+    { year: "2019", text: "First commission, after starting out in computer science." },
+    { year: "2023", text: "Alkhidmat Foundation: director, DP and editor on 50+ short documentaries since." },
+    { year: "2024", text: "Brand work for Total Parco and Care Pharmacy." },
+    { year: "Now",  text: "Studying filmmaking at the National College of Arts, Lahore." },
   ],
 
   /* ---- how I work ---- */

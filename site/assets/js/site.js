@@ -115,9 +115,10 @@
     $("#about-photo").innerHTML = '<img src="' + esc(C.portrait) + '" alt="Portrait of ' + esc(C.person) + '" width="733" height="1100">' +
       '<figcaption class="mono"><span>' + esc(C.person) + "</span><span>" + esc(C.city) + "</span></figcaption>";
     $("#about-text").innerHTML = (C.about || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+    $("#timeline").innerHTML = (C.timeline || []).map(function (t) { return "<li><b>" + esc(t.year) + "</b><span>" + esc(t.text) + "</span></li>"; }).join("");
   }
 
-  /* ---------- 1 · Hero ---------- */
+  /* ---------- Hero ---------- */
   function hero() {
     var box = $("#hero-reel");
     if (!box) return;
@@ -155,94 +156,22 @@
     }
   }
 
-  /* ---------- 2 · Journey ---------- */
-  function journey() {
-    var sec = $("#journey");
-    if (!sec) return;
-    var track = $("#journey-track"), scroller = $("#journey-scroller"), svg = $("#journey-line"),
-        path = $("#journey-path"), pager = $("#journey-pager"), list = C.journey || [];
-    var Y = [0.47, 0.56]; // peaks and valleys of the line, as a share of the track height
-
-    track.insertAdjacentHTML("beforeend", list.map(function (m, i) {
-      return '<article class="ms' + (i % 2 ? " ms--low" : "") + '" style="--y:' + Y[i % 2] * 100 + '%">' +
-        '<div class="ms__body">' +
-          '<div class="ms__top"><span class="ms__n">' + pad(i + 1) + '</span><span class="ms__year' + "" + '">' + esc(m.year) + "</span></div>" +
-          '<p class="mono ms__label">' + esc(m.label) + "</p>" +
-          '<h3 class="ms__title">' + esc(m.title) + "</h3>" +
-          '<p class="ms__text">' + esc(m.text) + "</p>" +
-          (m.cta ? '<a class="btn btn--sm" href="#contact">Start a project</a>' : "") +
-        "</div>" +
-        '<span class="ms__dot"></span><p class="hand ms__note">' + esc(m.note) + "</p></article>";
-    }).join(""));
-    pager.innerHTML = list.map(function (m, i) {
-      return '<button type="button" data-i="' + i + '">' + pad(i + 1) + " · " + esc(m.year) + "</button>";
+  /* ---------- Services ---------- */
+  function services() {
+    $("#services-list").innerHTML = (C.services || []).map(function (v, i) {
+      var href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Enquiry: " + v.title);
+      return '<li><span class="mono">' + pad(i + 1) + "</span><div><h3>" + esc(v.title) + "</h3><p>" + esc(v.text) + "</p></div>" +
+        '<ul class="services__facts">' + v.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+        '<a class="services__ask" href="' + esc(href) + '" aria-label="Ask about ' + esc(v.title) + '">Ask about this</a></li>';
     }).join("");
-    $("#journey-handle").textContent = C.handle || "";
-
-    var items = $$(".ms", track), chips = $$("button", pager);
-    var len = 0, travel = 0, pinned = false, W = 0;
-
-    function offset() {
-      if (!pinned) return scroller.scrollLeft;
-      var total = sec.offsetHeight - window.innerHeight;
-      var p = total > 0 ? clamp(-sec.getBoundingClientRect().top / total, 0, 1) : 0;
-      return p * travel;
-    }
-    function update() {
-      var x = offset();
-      track.style.transform = pinned ? "translate3d(" + -x + "px,0,0)" : "";
-      var drawn = pinned ? clamp((x + window.innerWidth * 0.82) / W, 0, 1) : 1;
-      path.style.strokeDashoffset = reduced ? 0 : len * (1 - drawn);
-      var on = 0;
-      items.forEach(function (el, i) { if (el.offsetLeft <= x + window.innerWidth * 0.5) on = i; });
-      chips.forEach(function (c, i) { c.classList.toggle("is-on", i === on); });
-    }
-    function layout() {
-      pinned = window.matchMedia("(min-width: 861px)").matches;
-      W = track.scrollWidth;
-      var H = track.clientHeight;
-      svg.setAttribute("width", W); svg.setAttribute("height", H);
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      var prev = [-60, H * Y[1]], d = "M " + prev[0] + " " + prev[1];
-      items.map(function (el, i) { return [el.offsetLeft, H * Y[i % 2]]; }).concat([[W + 60, H * Y[items.length % 2]]]).forEach(function (p) {
-        var mx = (prev[0] + p[0]) / 2;
-        d += " C " + mx + " " + prev[1] + ", " + mx + " " + p[1] + ", " + p[0] + " " + p[1];
-        prev = p;
-      });
-      path.setAttribute("d", d);
-      len = path.getTotalLength();
-      path.style.strokeDasharray = len;
-      travel = pinned ? Math.max(0, W - window.innerWidth) : 0;
-      sec.style.setProperty("--travel", travel + "px");
-      update();
-    }
-
-    pager.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      var el = items[+b.getAttribute("data-i")];
-      var x = Math.max(0, el.offsetLeft - window.innerWidth * 0.14);
-      if (pinned) {
-        var total = sec.offsetHeight - window.innerHeight;
-        var top = sec.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (travel ? Math.min(1, x / travel) : 0) * total, behavior: reduced ? "auto" : "smooth" });
-      } else {
-        scroller.scrollTo({ left: x, behavior: reduced ? "auto" : "smooth" });
-      }
-    });
-
-    window.addEventListener("scroll", update, { passive: true });
-    scroller.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", layout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-    layout();
   }
 
-  /* ---------- 3 · Archive ---------- */
+  /* ---------- Archive ---------- */
   function archive() {
     var shelf = $("#shelf");
     if (!shelf) return;
-    var screen = $("#monitor-screen"), info = $("#archive-info"), bar = $("#monitor-bar"), work = C.work || [];
+    var screen = $("#monitor-screen"), info = $("#archive-info"), bar = $("#monitor-bar"),
+        work = (C.work || []).filter(function (w) { return !w.hidden; });
     var heights = [94, 84, 98, 80, 90, 86, 96, 82];
 
     shelf.innerHTML = work.map(function (w, i) {
@@ -308,7 +237,7 @@
     if (work.length) select(at);
   }
 
-  /* ---------- 4 · Reels ---------- */
+  /* ---------- Reels ---------- */
   function reels() {
     var discs = $("#discs"), list = (C.reels || []).filter(function (r) { return r.src || r.vimeo; });
     if (!discs || !list.length) return;
@@ -390,7 +319,7 @@
     state.innerHTML = '<i class="rec" aria-hidden="true"></i>Pick a reel to spin';
   }
 
-  /* ---------- 5 · Stills book ---------- */
+  /* ---------- Stills book ---------- */
   function book() {
     var el = $("#book");
     if (!el) return;
@@ -478,7 +407,7 @@
     }
   }
 
-  /* ---------- 6 · Partners ---------- */
+  /* ---------- Partners ---------- */
   function partners() {
     var ul = $("#partners"), list = C.partners || [];
     if (!ul) return;
@@ -486,7 +415,7 @@
       list.map(function (p) { return '<li aria-hidden="true">' + esc(p) + "</li>"; }).join("");
   }
 
-  /* ---------- 7 · Contact ---------- */
+  /* ---------- Contact ---------- */
   function extras() {
     var box = $("#contact-extras");
     if (!box) return;
@@ -539,7 +468,7 @@
   sections();
   hero();
   about();
-  journey();
+  services();
   archive();
   reels();
   book();

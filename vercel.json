@@ -11,7 +11,7 @@
     { "source": "/work/:slug", "destination": "/?tape=:slug#work", "permanent": false },
     { "source": "/work", "destination": "/#work", "permanent": false },
     { "source": "/about", "destination": "/#about", "permanent": false },
-    { "source": "/services", "destination": "/#approach", "permanent": false },
+    { "source": "/services", "destination": "/#services", "permanent": false },
     { "source": "/collaborations", "destination": "/#company", "permanent": false },
     { "source": "/start", "destination": "/#contact", "permanent": false },
     { "source": "/contact", "destination": "/#contact", "permanent": false }
