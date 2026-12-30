@@ -426,7 +426,8 @@
   }
 
   function fill() {
-    var mail = "mailto:" + C.email, wa = "https://wa.me/" + String(C.whatsapp || "").replace(/\D/g, "");
+    var mail = "mailto:" + C.email, wa = "https://wa.me/" + String(C.whatsapp || "").replace(/\D/g, "") +
+      "?text=" + encodeURIComponent("Hi AG, I saw your portfolio and I'd like to talk about a project.");
     var brief = mail + "?subject=" + encodeURIComponent("Project enquiry") +
       "&body=" + encodeURIComponent("Hi AG,\n\nWhat I'm making:\nWho it's for:\nWhen I need it:\n\n");
     $$("[data-row]").forEach(function (li) { if (!C[li.getAttribute("data-row")]) li.remove(); });
@@ -435,7 +436,6 @@
       if (k === "email") { el.href = mail; el.textContent = C.email; }
       else if (k === "email-btn") el.href = brief;
       else if (k === "phone") { el.href = "tel:" + (C.phoneIntl || C.phone); el.textContent = C.phone; }
-      else if (k === "whatsapp") { el.href = wa; el.textContent = C.whatsapp; }
       else if (k === "whatsapp-btn") el.href = wa;
       else if (C[k]) {
         el.href = C[k];

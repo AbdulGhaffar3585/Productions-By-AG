@@ -20,7 +20,7 @@ window.CONTENT = {
   email: "abdulghaffar3585@gmail.com",
   phone: "0314 0060310",          // shown on the site
   phoneIntl: "+923140060310",     // what a tap dials, so it also works from abroad
-  whatsapp: "",   // e.g. "+92 3xx xxxxxxx" — the WhatsApp row appears once this is filled in
+  whatsapp: "+923140060310",      // the "Chat on WhatsApp" button; leave "" to hide it
   instagram: "https://www.instagram.com/productionsbyag/",
   linkedin: "https://www.linkedin.com/in/abdul-ghaffar-khan-799929252/",
   handle: "@productionsbyag",

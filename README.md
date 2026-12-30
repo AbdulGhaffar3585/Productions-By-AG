@@ -9,7 +9,7 @@ A static one-page site in `site/`. There is nothing to install or build: pushing
 All text, films, photos and contact details are in **`site/assets/js/content.js`**. Put images and videos in `site/assets/media/`.
 
 - **A film:** add `{ title, length, url }` to that project's `films`. Vimeo and YouTube links work.
-- **WhatsApp:** fill in `whatsapp`, and the row appears.
+- **WhatsApp:** the chat button uses `whatsapp`. Leave it empty to hide the button.
 - **Client quotes:** hidden until `quotes` has at least one.
 - **Photo book:** hidden until `stills` has at least three photos.
 

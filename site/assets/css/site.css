@@ -593,3 +593,8 @@ iframe { color-scheme: light; }
   .services > li > .mono { padding-top: 5px; }
   .services__facts, .services__ask { grid-column: 2; justify-self: start; }
 }
+
+/* contact panel: WhatsApp first, email second */
+.touch .btn + .btn { margin-top: 10px; }
+.btn--outline { background: transparent; color: var(--orange-ink); border-color: var(--orange-ink); }
+.btn--outline:hover { background: rgba(23, 8, 2, 0.1); border-color: var(--orange-ink); }
