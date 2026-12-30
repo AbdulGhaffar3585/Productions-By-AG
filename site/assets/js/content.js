@@ -29,7 +29,7 @@ window.CONTENT = {
 
   /* ---- hero ----
      `vimeo` plays muted behind the headline. A `src` mp4, if you add one, is used instead. */
-  showreel: { vimeo: "1197639477", src: "", poster: "assets/media/showreel.jpg" },
+  showreel: { vimeo: "1258771426", src: "", poster: "assets/media/hero.jpg" },
   roles: ["Filmmaker", "Documentary filmmaker", "Cinematographer", "Photographer", "Editor"],
   disciplines: ["Brand films", "Founder stories", "Documentary", "Editorial"],
 
