@@ -31,14 +31,17 @@
   <!-- Floating glass navigation -->
   <header class="top" id="top-bar">
     <a class="wordmark" href="#top" aria-label="Productions by AG — back to top"><i class="rec" aria-hidden="true"></i><span>Productions by <b>AG</b></span></a>
-    <nav class="top__nav" aria-label="Sections">
+    <nav class="top__nav" id="menu" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#reels">Reels</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#stills">Stills</a>
+      <a class="top__contact" href="#contact">Contact</a>
+      <a class="btn top__chat" data-row="whatsapp" data-fill="whatsapp-btn" href="#contact" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </nav>
-    <a class="btn btn--sm" href="#contact">Start a project</a>
+    <a class="btn btn--sm top__cta" href="#contact">Start a project</a>
+    <button class="top__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span id="menu-label">Menu</span><i aria-hidden="true"></i></button>
   </header>
 
   <main>
@@ -65,16 +68,24 @@
       </div>
     </section>
 
-    <!-- THE ARCHIVE — the films, as tapes on a shelf -->
+    <!-- TRUSTED ALONGSIDE — the quickest proof, so it sits right under the headline -->
+    <section class="trusted" id="company" aria-labelledby="trusted-title">
+      <div class="wrap trusted__in">
+        <h2 class="mono" id="trusted-title">Trusted alongside</h2>
+        <ul id="partners"></ul>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK — the projects, as tapes on a shelf -->
     <section class="sec" id="work">
       <div class="wrap">
         <div class="card reveal">
-          <p class="tagbar"><span><b></b>Selected work</span><span>Films that shaped how I see and shoot</span></p>
+          <p class="tagbar"><span><b></b>Work</span><span>Films that shaped how I see and shoot</span></p>
           <header class="card__head">
             <div>
-              <h2 class="stamp">The archive</h2>
+              <h2 class="stamp">Selected work</h2>
             </div>
-            <span class="mono hint">Hover or tap a tape to load it</span>
+            <span class="mono hint">Pick a project</span>
           </header>
           <div class="archive">
             <div class="monitor">
@@ -86,7 +97,7 @@
               <div class="monitor__bar mono" id="monitor-bar"></div>
             </div>
             <div class="shelf-wrap">
-              <div class="shelf" id="shelf" role="tablist" aria-label="Films"></div>
+              <div class="shelf" id="shelf" role="tablist" aria-label="Projects"></div>
               <div class="plank" aria-hidden="true"></div>
             </div>
             <div class="archive__info" id="archive-info" aria-live="polite"></div>
@@ -102,7 +113,7 @@
           <p class="tagbar"><span><b></b>Short form</span><span>Vertical cuts, made for the feed</span></p>
           <header class="card__head">
             <div>
-              <h2 class="stamp">The reels</h2>
+              <h2 class="stamp">Reels</h2>
             </div>
             <span class="pill pill--line" id="reel-state"><i class="rec" aria-hidden="true"></i>Pick a reel to spin</span>
           </header>
@@ -168,20 +179,9 @@
           </div>
         </div>
         <ul class="proof__grid" id="proof-grid" aria-label="At a glance"></ul>
-      </div>
-    </section>
-
-    <!-- HOW I WORK -->
-    <section class="sec" id="approach">
-      <div class="wrap">
-        <p class="tagbar reveal"><span><b></b>How I work</span><span>What it is like to work with me</span></p>
-        <div class="approach">
-          <div class="reveal">
-            <h2 class="stamp">Small, direct, hands-on.</h2>
-            <ol class="principles__grid" id="principles"></ol>
-          </div>
-          <figure class="approach__photo reveal" id="principles-photo"></figure>
-        </div>
+        <h3 class="about__how reveal" id="approach">How I work</h3>
+        <ol class="principles__grid reveal" id="principles"></ol>
+        <p class="about__also reveal" id="partners-more"></p>
       </div>
     </section>
 
@@ -210,15 +210,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- COLLABORATIONS -->
-    <section class="sec sec--tight" id="company">
-      <div class="wrap reveal">
-        <p class="tagbar"><span><b></b>Collaborations</span><span>In good company</span></p>
-        <h2 class="stamp">Trusted alongside</h2>
-      </div>
-      <div class="marquee"><ul class="marquee__track" id="partners"></ul></div>
     </section>
 
     <!-- CONTACT — one statement, one panel with every way to reach me -->

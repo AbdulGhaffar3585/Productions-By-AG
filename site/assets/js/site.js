@@ -72,28 +72,20 @@
     return send;
   }
 
-  /* ---------- Intro: the dot ---------- */
-  function intro() {
-    var seen = false;
-    try { seen = sessionStorage.getItem("intro") === "1"; } catch (e) {}
-    if (reduced || seen) return;
-    var el = document.createElement("div");
-    el.className = "intro";
-    el.innerHTML = '<span class="intro__dot"></span><p class="mono intro__hint">Tap the dot to roll</p>' +
-      '<button class="intro__btn" type="button" aria-label="Enter the site"></button>';
-    document.body.appendChild(el);
-    document.body.classList.add("is-locked");
-    var done = false;
-    function open() {
-      if (done) return;
-      done = true;
-      el.classList.add("is-open");
-      document.body.classList.remove("is-locked");
-      try { sessionStorage.setItem("intro", "1"); } catch (e) {}
-      setTimeout(function () { el.remove(); }, 1600);
+  /* ---------- Phone menu ---------- */
+  function menu() {
+    var top = $("#top-bar"), btn = $("#menu-btn"), label = $("#menu-label");
+    function set(open) {
+      top.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Close" : "Menu";
     }
-    $("button", el).addEventListener("click", open);
-    setTimeout(open, 1400);
+    btn.addEventListener("click", function () { set(!top.classList.contains("is-open")); });
+    $("#menu").addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    document.addEventListener("click", function (e) { if (!e.target.closest("#top-bar")) set(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && top.classList.contains("is-open")) { set(false); btn.focus(); }
+    });
   }
 
   /* ---------- Only show sections that have something in them ---------- */
@@ -181,6 +173,12 @@
 
     var spines = $$("button.spine", shelf), current = -1, watching = false, state = $("#monitor-state");
 
+    // the buttons sit below the screen, so bring it back into view when it has scrolled away
+    function showMonitor() {
+      var top = $(".monitor").getBoundingClientRect().top;
+      if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduced ? "auto" : "smooth" });
+    }
+
     function play(k) {
       var f = work[current].films[k];
       watching = true;
@@ -202,20 +200,26 @@
         (w.cover ? '<img src="' + esc(w.cover) + '" alt="' + esc(w.title) + '"' + (w.coverFit ? ' style="object-fit:' + esc(w.coverFit) + '"' : "") + ">"
                  : '<span class="slot__name">' + esc(w.title) + "</span>") +
         (films.length ? '<button class="playfilm" type="button" data-film="0" aria-label="Play ' + esc(films[0].title) + '"><span>▶</span></button>' : "") + "</div>";
-      bar.innerHTML = "<span>Tape " + pad(i + 1) + " / " + pad(work.length) + "</span><span>" + esc(w.type) + " · " + esc(w.year) + "</span>";
+      bar.innerHTML = "<span>" + pad(i + 1) + " / " + pad(work.length) + "</span><span>" + esc(w.type) + " · " + esc(w.year) + "</span>";
       var facts = [["Type", w.type], ["Year", w.year], ["Role", w.role]].filter(function (f) { return f[1]; });
       info.innerHTML =
         "<div><h3>" + esc(w.title) + '</h3><p class="body">' + esc(w.text) + "</p>" +
           (films.length ? '<div class="films">' + films.map(function (f, k) {
             return '<button class="film" type="button" data-film="' + k + '" aria-pressed="false"><i aria-hidden="true">▶</i>' + esc(f.title) + "<span>" + esc(f.length) + "</span></button>";
           }).join("") + "</div>" : "") +
+          '<button class="nextproject" type="button">Next project: <b>' + esc(work[(i + 1) % work.length].spine) + '</b><span aria-hidden="true">→</span></button>' +
           (w.result ? '<p class="result"><span class="mono">Result</span><b>' + esc(w.result) + "</b></p>" : "") +
         '</div><dl class="facts">' + facts.map(function (f) { return '<div><dt class="mono">' + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>";
     }
 
     $(".archive").addEventListener("click", function (e) {
       var b = e.target.closest("[data-film]");
-      if (b) play(+b.getAttribute("data-film"));
+      if (b) { play(+b.getAttribute("data-film")); showMonitor(); }
+      if (e.target.closest(".nextproject")) {
+        select((current + 1) % work.length);
+        $(".nextproject", info).focus({ preventScroll: true });
+        showMonitor();
+      }
     });
     shelf.addEventListener("click", function (e) {
       var b = e.target.closest("button.spine");
@@ -397,9 +401,6 @@
           "<figcaption><b>" + esc(q.name) + "</b><span>" + esc(q.title) + "</span></figcaption></figure>";
       }).join("");
     }
-    var pic = C.principlesPhoto, fig = $("#principles-photo");
-    if (pic && pic.src) fig.innerHTML = '<img src="' + esc(pic.src) + '" alt="' + esc(pic.alt) + '" loading="lazy"><figcaption class="mono">' + esc(pic.caption) + "</figcaption>";
-    else fig.remove();
     if (ol) {
       ol.innerHTML = (C.principles || []).map(function (p, i) {
         return '<li><span class="mono">' + pad(i + 1) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.text) + "</p></li>";
@@ -409,10 +410,9 @@
 
   /* ---------- Partners ---------- */
   function partners() {
-    var ul = $("#partners"), list = C.partners || [];
-    if (!ul) return;
-    ul.innerHTML = list.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") +
-      list.map(function (p) { return '<li aria-hidden="true">' + esc(p) + "</li>"; }).join("");
+    $("#partners").innerHTML = (C.partners || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+    var more = C.partnersMore || [];
+    $("#partners-more").textContent = more.length ? "Also worked with " + more.join(", ") + "." : "";
   }
 
   /* ---------- Contact ---------- */
@@ -464,7 +464,7 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  intro();
+  menu();
   sections();
   hero();
   about();

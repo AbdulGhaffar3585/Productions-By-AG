@@ -42,7 +42,7 @@ window.CONTENT = {
   proof: [
     { value: "2019", label: "Making films since the first commission" },
     { value: "50+",  label: "Short documentaries for Alkhidmat Foundation" },
-    { value: "15",   label: "Brands and institutions worked alongside" },   // = the names in `partners` below
+    { value: "15",   label: "Brands and institutions worked alongside" },   // = the names in `partners` + `partnersMore` below
     { value: "2 days", label: "To reply to every enquiry" },
   ],
 
@@ -106,7 +106,6 @@ window.CONTENT = {
     { title: "One point of contact",        text: "You work directly with me, first call to delivery, no handoffs." },
     { title: "The work is the proposal",    text: "I'd rather show than pitch." },
   ],
-  principlesPhoto: { src: "assets/media/lahore.jpg", alt: "Red sandstone mosque courtyard and minaret in Lahore, seen through a carved archway", caption: "Lahore · photograph by AG" },
 
   /* ---- client quotes ---- hidden until at least one is filled in.
      Ask a client for two sentences. A named person with a title is what makes it credible.
@@ -115,8 +114,11 @@ window.CONTENT = {
 
   /* ---- stills (the flip book) ---- hidden until there are at least three photos.
      { title: "On Stage", kind: "Event photography", caption: "One line about the photo", src: "assets/media/photo.jpg" }, */
-  stills: [],
+  stills: [
+    { title: "Lahore", kind: "Editorial", caption: "", src: "assets/media/lahore.jpg" },
+  ],
 
-  /* ---- collaborations strip ---- */
-  partners: ["Sony", "Nikon", "Sigma", "Insta360", "Hollyland", "TEDx GCU", "Alkhidmat Foundation", "Photographic Society of Pakistan", "Total Parco", "Care Pharmacy", "Scil School", "Mera Brand Pakistan", "PWS Inmol", "Umeed", "LIBF"],
+  /* ---- names under the headline (keep it to the strongest seven or so), then the rest in About ---- */
+  partners: ["Sony", "Nikon", "Sigma", "Insta360", "Hollyland", "TEDx GCU", "Alkhidmat Foundation"],
+  partnersMore: ["Photographic Society of Pakistan", "Total Parco", "Care Pharmacy", "Scil School", "Mera Brand Pakistan", "PWS Inmol", "Umeed", "LIBF"],
 };
