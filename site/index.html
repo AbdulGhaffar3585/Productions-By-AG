@@ -76,82 +76,48 @@
       </div>
     </section>
 
-    <!-- SELECTED WORK — the projects, as tapes on a shelf -->
+    <!-- SELECTED WORK — a big screen, with the projects as tapes stacked beside it -->
     <section class="sec" id="work">
       <div class="wrap">
         <div class="card reveal">
-          <p class="tagbar"><span><b></b>Work</span><span>Films that shaped how I see and shoot</span></p>
-          <header class="card__head">
-            <div>
-              <h2 class="stamp">Selected work</h2>
-            </div>
-            <span class="mono hint">Pick a project</span>
-          </header>
+          <p class="tagbar"><span><b></b>Work</span><span>Pick a tape to load it</span></p>
+          <h2 class="stamp card__title">Selected work</h2>
           <div class="archive">
             <div class="monitor">
               <div class="monitor__screen" id="monitor-screen"></div>
-              <div class="monitor__osd mono" aria-hidden="true">
-                <span><i class="rec"></i><span id="monitor-state">STILL</span></span>
+              <div class="monitor__osd mono" id="monitor-osd" aria-hidden="true">
+                <span><i class="rec"></i>Film</span>
                 <span id="monitor-tc">00:00:00:00</span>
               </div>
-              <div class="monitor__bar mono" id="monitor-bar"></div>
             </div>
-            <div class="shelf-wrap">
-              <div class="shelf" id="shelf" role="tablist" aria-label="Projects"></div>
-              <div class="plank" aria-hidden="true"></div>
-            </div>
+            <div class="stack" id="shelf" role="tablist" aria-label="Projects" aria-orientation="vertical"></div>
             <div class="archive__info" id="archive-info" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- THE REELS — vertical cuts, on a spinning film reel -->
+    <!-- REELS — the videos themselves, playing silently until tapped -->
     <section class="sec sec--flush" id="reels">
       <div class="wrap">
         <div class="card reveal">
           <p class="tagbar"><span><b></b>Short form</span><span>Vertical cuts, made for the feed</span></p>
-          <header class="card__head">
-            <div>
-              <h2 class="stamp">Reels</h2>
+          <div class="reels" id="reels-in">
+            <div class="reels__head">
+              <h2 class="stamp">Reels
+                <svg class="minireel" id="minireel" viewBox="0 0 320 320" aria-hidden="true">
+                  <circle cx="160" cy="160" r="156" fill="#1f6164"/>
+                  <g fill="#0c2427">
+                    <circle cx="160" cy="66" r="38"/><circle cx="241.4" cy="113" r="38"/><circle cx="241.4" cy="207" r="38"/>
+                    <circle cx="160" cy="254" r="38"/><circle cx="78.6" cy="207" r="38"/><circle cx="78.6" cy="113" r="38"/>
+                  </g>
+                  <circle cx="160" cy="160" r="40" fill="var(--orange)"/><circle cx="160" cy="160" r="9" fill="#0c2427"/>
+                </svg>
+              </h2>
+              <p class="lede">Short vertical films for brands and creators. Press play to hear them.</p>
+              <a class="link" data-fill="instagram" href="#" target="_blank" rel="noopener">More on Instagram</a>
             </div>
-            <span class="pill pill--line" id="reel-state"><i class="rec" aria-hidden="true"></i>Pick a reel to spin</span>
-          </header>
-          <div class="reels">
-            <div class="deck" id="deck" aria-hidden="true">
-              <svg class="deck__reel" viewBox="0 0 320 320" id="deck-reel">
-                <circle cx="160" cy="160" r="156" fill="#071a1c"/>
-                <circle cx="160" cy="160" r="146" fill="none" stroke="rgba(255,236,210,.14)" stroke-width="1"/>
-                <g fill="var(--deck)">
-                  <circle cx="160" cy="66" r="38"/><circle cx="241.4" cy="113" r="38"/><circle cx="241.4" cy="207" r="38"/>
-                  <circle cx="160" cy="254" r="38"/><circle cx="78.6" cy="207" r="38"/><circle cx="78.6" cy="113" r="38"/>
-                </g>
-                <circle cx="160" cy="160" r="40" fill="var(--orange)"/>
-                <circle cx="160" cy="160" r="7" fill="#071a1c"/>
-                <text x="160" y="140" text-anchor="middle" class="deck__num" id="deck-num">01</text>
-              </svg>
-              <span class="deck__arm"></span>
-              <span class="deck__label mono">Productions by AG · 35 mm</span>
-              <span class="deck__light"></span>
-            </div>
-            <div class="phone" id="reel-screen"></div>
-            <div class="reels__side">
-              <div class="nowplaying">
-                <p class="mono amber" id="reel-meta">Reel 01</p>
-                <h3 id="reel-title"></h3>
-                <p class="nowplaying__add" id="reel-add"></p>
-                <div class="controls">
-                  <button class="ctl" id="reel-prev" type="button" aria-label="Previous reel">⏮</button>
-                  <button class="ctl ctl--play" id="reel-play" type="button" aria-label="Play">▶</button>
-                  <button class="ctl" id="reel-next" type="button" aria-label="Next reel">⏭</button>
-                  <span class="mono" id="reel-time">0:00</span>
-                  <span class="bar"><i id="reel-bar"></i></span>
-                  <span class="mono" id="reel-dur">0:00</span>
-                </div>
-              </div>
-              <p class="mono reels__count"><span id="reel-count">Reel collection</span><span>Pick a reel</span></p>
-              <div class="discs" id="discs" role="tablist" aria-label="Reels"></div>
-            </div>
+            <div class="reels__row" id="reels-row"></div>
           </div>
         </div>
       </div>

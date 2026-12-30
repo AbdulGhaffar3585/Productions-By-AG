@@ -78,10 +78,12 @@ window.CONTENT = {
   ],
 
   /* ---- the reels (vertical videos) ----
-     vimeo: the number in the Vimeo link    or    src: a 9:16 mp4 in assets/media */
+     vimeo: the number in the Vimeo link    or    src: a 9:16 mp4 in assets/media
+     previewFrom: the second where the silent preview starts, so it opens on a bright shot
+     Three or four look best: with three or more, the row fills the whole width. */
   reels: [
-    { title: "Hollyland", tag: "Creator", text: "Creator partnership.",        vimeo: "1197647820", src: "", poster: "assets/media/hollyland.jpg" },
-    { title: "Infinix",   tag: "Product", text: "Short-form product film.",    vimeo: "1197641621", src: "", poster: "assets/media/infinix.jpg" },
+    { title: "Hollyland", tag: "Creator", text: "Creator partnership.",        vimeo: "1197647820", previewFrom: 16, src: "", poster: "assets/media/hollyland.jpg" },
+    { title: "Infinix",   tag: "Product", text: "Short-form product film.",    vimeo: "1197641621", previewFrom: 12, src: "", poster: "assets/media/infinix.jpg" },
   ],
 
   /* ---- services: what someone can hire you for ---- */

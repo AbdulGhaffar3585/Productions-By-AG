@@ -162,16 +162,18 @@
   function archive() {
     var shelf = $("#shelf");
     if (!shelf) return;
-    var screen = $("#monitor-screen"), info = $("#archive-info"), bar = $("#monitor-bar"),
+    var screen = $("#monitor-screen"), info = $("#archive-info"), osd = $("#monitor-osd"),
         work = (C.work || []).filter(function (w) { return !w.hidden; });
-    var heights = [94, 84, 98, 80, 90, 86, 96, 82];
+    // tapes lie flat in a slightly uneven stack, so every name reads left to right
+    var nudge = [0, 14, 5, 20, 8, 16];
 
     shelf.innerHTML = work.map(function (w, i) {
-      return '<button class="spine" type="button" role="tab" aria-selected="false" data-i="' + i + '" data-tone="' + esc(w.tone) + '" style="--h:' + heights[i % heights.length] + '%">' +
-        '<span class="spine__n">' + pad(i + 1) + '</span><span class="spine__t">' + esc(w.spine || w.title) + '</span><span class="spine__y">' + esc(w.year) + "</span></button>";
+      return '<button class="tape" type="button" role="tab" aria-selected="false" data-i="' + i + '" data-tone="' + esc(w.tone) + '" style="--nudge:' + nudge[i % nudge.length] + 'px">' +
+        '<span class="tape__n">' + pad(i + 1) + '</span><span class="tape__t">' + esc(w.spine || w.title) + "</span>" +
+        ((w.films || []).length ? '<span class="tape__play"><i aria-hidden="true">▶</i>' + w.films.length + (w.films.length > 1 ? " films" : " film") + "</span>" : "") + "</button>";
     }).join("");
 
-    var spines = $$("button.spine", shelf), current = -1, watching = false, state = $("#monitor-state");
+    var tapes = $$(".tape", shelf), current = -1, watching = false;
 
     // the buttons sit below the screen, so bring it back into view when it has scrolled away
     function showMonitor() {
@@ -183,7 +185,6 @@
       var f = work[current].films[k];
       watching = true;
       document.dispatchEvent(new Event("film:start"));   // one thing at a time: the reels pause
-      state.textContent = "PLAY";
       $(".monitor").classList.add("is-watching");
       screen.innerHTML = '<div class="slot" data-tone="' + esc(work[current].tone) + '">' + embed(f.url).replace('title="Film"', 'title="' + esc(f.title) + '"') + "</div>";
       $$("[data-film]", info).forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === k)); });
@@ -194,13 +195,13 @@
       current = i; watching = false;
       var w = work[i], films = w.films || [];
       $(".monitor").classList.remove("is-watching");
-      state.textContent = films.length ? "READY" : "STILL";
-      spines.forEach(function (s, k) { s.setAttribute("aria-selected", String(k === i)); });
+      osd.hidden = !films.length;   // a timecode only makes sense on a film
+      $(".monitor").classList.toggle("has-film", !!films.length);
+      tapes.forEach(function (s, k) { s.setAttribute("aria-selected", String(k === i)); });
       screen.innerHTML = '<div class="slot slot--film" data-tone="' + esc(w.tone) + '"' + (w.coverBg ? ' style="background:' + esc(w.coverBg) + '"' : "") + ">" +
         (w.cover ? '<img src="' + esc(w.cover) + '" alt="' + esc(w.title) + '"' + (w.coverFit ? ' style="object-fit:' + esc(w.coverFit) + '"' : "") + ">"
                  : '<span class="slot__name">' + esc(w.title) + "</span>") +
         (films.length ? '<button class="playfilm" type="button" data-film="0" aria-label="Play ' + esc(films[0].title) + '"><span>▶</span></button>' : "") + "</div>";
-      bar.innerHTML = "<span>" + pad(i + 1) + " / " + pad(work.length) + "</span><span>" + esc(w.type) + " · " + esc(w.year) + "</span>";
       var facts = [["Type", w.type], ["Year", w.year], ["Role", w.role]].filter(function (f) { return f[1]; });
       info.innerHTML =
         "<div><h3>" + esc(w.title) + '</h3><p class="body">' + esc(w.text) + "</p>" +
@@ -222,12 +223,12 @@
       }
     });
     shelf.addEventListener("click", function (e) {
-      var b = e.target.closest("button.spine");
-      if (b) select(+b.getAttribute("data-i"));
+      var b = e.target.closest(".tape");
+      if (b) { select(+b.getAttribute("data-i")); showMonitor(); }
     });
     // hovering previews a tape, but never interrupts a film that is playing
     if (canHover) {
-      spines.forEach(function (s) { s.addEventListener("pointerenter", function () { if (!watching) select(+s.getAttribute("data-i")); }); });
+      tapes.forEach(function (s) { s.addEventListener("pointerenter", function () { if (!watching) select(+s.getAttribute("data-i")); }); });
     }
     // …and a reel pauses the film
     document.addEventListener("reel:start", function () {
@@ -241,86 +242,77 @@
     if (work.length) select(at);
   }
 
-  /* ---------- Reels ---------- */
+  /* ---------- Reels ----------
+     Every reel plays silently while it is on screen. "Play with sound" swaps that one
+     for the full player, and only one thing on the page has sound at a time. */
   function reels() {
-    var discs = $("#discs"), list = (C.reels || []).filter(function (r) { return r.src || r.vimeo; });
-    if (!discs || !list.length) return;
-    var deck = $("#deck"), screen = $("#reel-screen"), playBtn = $("#reel-play"), bar = $("#reel-bar"),
-        time = $("#reel-time"), total = $("#reel-dur"), state = $("#reel-state");
-    var cur = -1, media = null;   // media = { play, pause } for whatever is loaded in the phone
+    var row = $("#reels-row"), list = (C.reels || []).filter(function (r) { return r.src || r.vimeo; });
+    if (!row || !list.length) return;
+    var spin = $("#minireel"), saver = navigator.connection && navigator.connection.saveData, silent = !reduced && !saver;
+    $("#reels-in").classList.toggle("reels--few", list.length < 3);
 
-    discs.innerHTML = list.map(function (r, i) {
-      return '<button class="disc" type="button" role="tab" aria-selected="false" data-i="' + i + '">' +
-        '<span class="disc__art" style="--t1:' + TONES[TONE_KEYS[i % TONE_KEYS.length]] + '"></span>' +
-        "<b>" + esc(r.title) + '</b><span class="mono">' + pad(i + 1) + " · " + esc(r.tag) + "</span></button>";
-    }).join("");
-    $("#reel-count").textContent = list.length + (list.length === 1 ? " reel" : " reels");
-    var buttons = $$(".disc", discs), playing = false;
-
-    function clock(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + pad(s % 60); }
-    function show(on) {
-      playing = on;
-      deck.classList.toggle("is-playing", on);
-      playBtn.textContent = on ? "⏸" : "▶";
-      playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
-      state.innerHTML = '<i class="rec" aria-hidden="true"></i>' + (on ? "Spinning · " : "Paused · ") + pad(cur + 1);
-    }
-    function progress(now, dur) {
-      if (!dur) return;
-      bar.style.width = (now / dur) * 100 + "%"; time.textContent = clock(now); total.textContent = clock(dur);
-    }
-    var events = {
-      play: function () { show(true); }, pause: function () { show(false); },
-      timeupdate: function (d) { progress(d.seconds, d.duration); },
-      ended: function () { select(cur + 1, list.length > 1); if (list.length === 1) show(false); },
-    };
-    function load() {
-      var r = list[cur], box = $(".slot", screen);
-      if (r.src) {
-        var v = document.createElement("video");
-        v.src = r.src; v.playsInline = true; v.preload = "metadata";
-        v.onplay = events.play; v.onpause = events.pause; v.onended = events.ended;
-        v.ontimeupdate = function () { progress(v.currentTime, v.duration); };
-        box.appendChild(v);
-        media = { play: function () { v.play().catch(function () {}); }, pause: function () { v.pause(); } };
-      } else {
-        var f = document.createElement("iframe");
-        f.title = r.title; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
-        f.src = "https://player.vimeo.com/video/" + encodeURIComponent(r.vimeo) + "?autoplay=1&title=0&byline=0&portrait=0&dnt=1";
-        var send = player(f, events);
-        box.appendChild(f);
-        media = { play: function () { send("play"); }, pause: function () { send("pause"); } };
-      }
-    }
-    function play() { document.dispatchEvent(new Event("reel:start")); if (!media) load(); media.play(); }
-    function select(i, autoplay) {
-      cur = (i + list.length) % list.length; media = null;
-      var r = list[cur];
-      buttons.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === cur)); });
-      $("#reel-meta").textContent = "Reel " + pad(cur + 1) + " · " + r.tag;
-      $("#reel-title").textContent = r.title;
-      $("#reel-add").textContent = r.text || "";
-      $("#deck-num").textContent = pad(cur + 1);
-      screen.innerHTML = '<div class="slot slot--film" style="--ar:9 / 16" data-tone="' + TONE_KEYS[cur % TONE_KEYS.length] + '">' +
+    row.innerHTML = list.map(function (r, i) {
+      return '<figure class="reel"><div class="phone"><div class="slot slot--film" data-tone="' + TONE_KEYS[i % TONE_KEYS.length] + '">' +
         (r.poster ? '<img class="reel__poster" src="' + esc(r.poster) + '" alt="" loading="lazy">' : "") +
-        '<span class="slot__name">' + esc(r.title) + '</span><button class="playfilm" type="button" aria-label="Play ' + esc(r.title) + '"><span>▶</span></button></div>';
-      bar.style.width = "0%"; time.textContent = "0:00"; total.textContent = "–:––";
-      show(false);
-      if (autoplay) play();
-    }
+        '<button class="reel__play" type="button" aria-label="Play ' + esc(r.title) + ' with sound"><span><i aria-hidden="true">▶</i>Play with sound</span></button></div></div>' +
+        "<figcaption><b>" + esc(r.title) + "</b><span>" + esc(r.text || r.tag) + "</span></figcaption></figure>";
+    }).join("");
 
-    discs.addEventListener("click", function (e) {
-      var b = e.target.closest(".disc");
-      if (b) select(+b.getAttribute("data-i"), true);
+    var cards = $$(".reel", row).map(function (el, i) {
+      var r = list[i], box = $(".slot", el), card = { el: el, visible: false, loud: false, media: null };
+
+      function mount(loud) {
+        if (card.media) card.media.node.remove();
+        card.loud = loud;
+        el.classList.toggle("is-loud", loud);
+        el.classList.remove("is-live");
+        var on = {
+          play: function () { el.classList.add("is-live"); if (loud) spin.classList.add("is-on"); },
+          pause: function () { if (loud) spin.classList.remove("is-on"); },
+          ended: function () { if (loud) card.quiet(); },
+        };
+        if (r.src) {
+          var v = document.createElement("video");
+          v.src = r.src; v.playsInline = true; v.muted = !loud; v.loop = !loud; v.controls = loud;
+          v.onplaying = on.play; v.onpause = on.pause; v.onended = on.ended;
+          card.media = { node: v, play: function () { v.play().catch(function () {}); }, pause: function () { v.pause(); } };
+          box.appendChild(v); card.media.play();
+        } else {
+          var f = document.createElement("iframe");
+          f.title = r.title; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+          if (!loud) { f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); }
+          f.src = "https://player.vimeo.com/video/" + encodeURIComponent(r.vimeo) +
+            (loud ? "?autoplay=1&title=0&byline=0&portrait=0&dnt=1" : "?background=1&autoplay=1&loop=1&muted=1&dnt=1" + (r.previewFrom ? "#t=" + r.previewFrom + "s" : ""));
+          var send = player(f, on);
+          card.media = { node: f, play: function () { send("play"); }, pause: function () { send("pause"); } };
+          box.appendChild(f);
+        }
+      }
+      card.quiet = function () {          // back to the silent preview (or just the cover)
+        if (card.media) { card.media.node.remove(); card.media = null; }
+        card.loud = false; el.classList.remove("is-loud", "is-live"); spin.classList.remove("is-on");
+        if (card.visible && silent) mount(false);
+      };
+      card.see = function (visible) {
+        card.visible = visible;
+        if (visible) { if (card.media) { if (!card.loud) card.media.play(); } else if (silent) mount(false); }
+        else if (card.media) card.media.pause();
+      };
+      $(".reel__play", el).addEventListener("click", function () {
+        cards.forEach(function (c) { if (c.loud) c.quiet(); });
+        document.dispatchEvent(new Event("reel:start"));
+        mount(true);
+      });
+      return card;
     });
-    screen.addEventListener("click", function (e) { if (e.target.closest(".playfilm")) play(); });
-    playBtn.addEventListener("click", function () { if (playing) media.pause(); else play(); });
-    $("#reel-prev").addEventListener("click", function () { select(cur - 1, playing); });
-    $("#reel-next").addEventListener("click", function () { select(cur + 1, playing); });
 
-    document.addEventListener("film:start", function () { if (playing) media.pause(); });
-    select(0, false);
-    state.innerHTML = '<i class="rec" aria-hidden="true"></i>Pick a reel to spin';
+    document.addEventListener("film:start", function () { cards.forEach(function (c) { if (c.loud) c.quiet(); }); });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { cards.forEach(function (c) { if (c.el === e.target) c.see(e.isIntersecting); }); });
+      }, { threshold: 0.35 });
+      cards.forEach(function (c) { io.observe(c.el); });
+    }
   }
 
   /* ---------- Stills book ---------- */
